@@ -1,0 +1,17 @@
+SVG Progress Bar =
+// Needs the base measures [Value] and [Target]. Size: 220 x 24.
+VAR _w       = 160
+VAR _pct     = DIVIDE ( [Value], [Target] )
+VAR _fill    = FORMAT ( MIN ( MAX ( _pct, 0 ), 1 ) * _w, "0.0", "en-US" )
+VAR _color   = IF ( _pct >= 1, "%2316895A", IF ( _pct >= 0.8, "%232563EB", "%23B7791F" ) )
+VAR _label   = FORMAT ( _pct, "0%", "en-US" )
+RETURN
+    IF (
+        ISBLANK ( _pct ), BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24'>" &
+        "<rect x='0' y='6' width='160' height='12' rx='6' fill='%23E3E8EE'/>" &
+        "<rect x='0' y='6' width='" & _fill & "' height='12' rx='6' fill='" & _color & "'/>" &
+        "<text x='170' y='17' font-family='Segoe UI,Arial,sans-serif' font-size='13' font-weight='600' fill='%231B2430'>" & _label & "</text>" &
+        "</svg>"
+    )

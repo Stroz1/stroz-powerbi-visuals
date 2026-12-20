@@ -1,0 +1,22 @@
+SVG Variance Badge =
+// Needs [Value] and [Previous]. Arrow in a circle + % change + absolute change. Size: 160 x 36.
+VAR _abs    = [Value] - [Previous]
+VAR _delta  = DIVIDE ( _abs, ABS ( [Previous] ) )
+VAR _up     = _delta >= 0
+VAR _color  = IF ( _up, "%2316895A", "%23C8372D" )
+VAR _tint   = IF ( _up, "%23E6F4EC", "%23FBEAE8" )
+VAR _arrow  = IF ( _up, "M12 22 L18 14 L24 22", "M12 14 L18 22 L24 14" )
+VAR _pct    = FORMAT ( _delta, "+0.0%;-0.0%", "en-US" )
+VAR _absTxt = FORMAT ( DIVIDE ( _abs, 1000 ), "+#,0;-#,0", "en-US" ) & " k"     // edit: unit
+RETURN
+    IF (
+        ISBLANK ( _delta ), BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='36' viewBox='0 0 160 36'>" &
+        "<rect x='0.5' y='1.5' width='159' height='33' rx='10' fill='" & _tint & "' stroke='" & _color & "'/>" &
+        "<circle cx='18' cy='18' r='11' fill='" & _color & "'/>" &
+        "<path d='" & _arrow & "' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/>" &
+        "<text x='36' y='16' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='700' fill='%231B2430'>" & _pct & "</text>" &
+        "<text x='36' y='29' font-family='Segoe UI,Arial,sans-serif' font-size='10.5' fill='%235B6675'>" & _absTxt & " vs prev.</text>" &
+        "</svg>"
+    )

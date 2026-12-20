@@ -1,0 +1,19 @@
+SVG Gauge =
+// Needs [Value] and [Target]. Semicircle, one number against one goal. Size: 140 x 90.
+VAR _raw = DIVIDE ( [Value], [Target] )
+VAR _p   = MIN ( MAX ( _raw, 0 ), 1 )
+VAR _a   = PI () * ( 1 - _p )
+VAR _x   = 70 + 52 * COS ( _a )
+VAR _y   = 66 - 52 * SIN ( _a )
+RETURN
+    IF (
+        ISBLANK ( _raw ), BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='140' height='90' viewBox='0 0 140 90'>" &
+        "<path d='M18 66 A52 52 0 0 1 122 66' fill='none' stroke='%23E3E8EE' stroke-width='12' stroke-linecap='round'/>" &
+        "<path d='M18 66 A52 52 0 0 1 " & FORMAT ( _x, "0.0", "en-US" ) & " " & FORMAT ( _y, "0.0", "en-US" ) &
+        "' fill='none' stroke='%232563EB' stroke-width='12' stroke-linecap='round'/>" &
+        "<text x='70' y='64' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='700' fill='%231B2430'>" & FORMAT ( _raw, "0%", "en-US" ) & "</text>" &
+        "<text x='70' y='83' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='10.5' fill='%235B6675'>of target</text>" &
+        "</svg>"
+    )

@@ -1,0 +1,20 @@
+SVG Dumbbell =
+// Needs [Value] and [Previous]. Hollow dot = previous, filled dot = current.
+// IMPORTANT: the scale is shared by all rows, otherwise rows are not comparable.
+// Replace 'Dim'[Name] with the field you put in the rows of your table. Size: 220 x 28.
+VAR _scaleMax = MAXX ( ALLSELECTED ( 'Dim'[Name] ), MAX ( [Value], [Previous] ) )
+VAR _x0       = 10 + DIVIDE ( [Previous], _scaleMax ) * 190
+VAR _x1       = 10 + DIVIDE ( [Value], _scaleMax ) * 190
+VAR _up       = [Value] >= [Previous]
+VAR _line     = IF ( _up, "%232563EB", "%23B7791F" )
+RETURN
+    IF (
+        ISBLANK ( _scaleMax ) || _scaleMax <= 0, BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='28' viewBox='0 0 220 28'>" &
+        "<line x1='10' y1='14' x2='210' y2='14' stroke='%23E3E8EE' stroke-width='1'/>" &
+        "<line x1='" & FORMAT ( _x0, "0.0", "en-US" ) & "' y1='14' x2='" & FORMAT ( _x1, "0.0", "en-US" ) & "' y2='14' stroke='" & _line & "' stroke-width='3' stroke-linecap='round'/>" &
+        "<circle cx='" & FORMAT ( _x0, "0.0", "en-US" ) & "' cy='14' r='5.5' fill='white' stroke='%235B6675' stroke-width='2'/>" &
+        "<circle cx='" & FORMAT ( _x1, "0.0", "en-US" ) & "' cy='14' r='6' fill='" & _line & "'/>" &
+        "</svg>"
+    )

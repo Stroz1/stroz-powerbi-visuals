@@ -1,0 +1,20 @@
+SVG Bullet =
+// Needs [Value] and [Target]. Bands: 0-60% of target, 60-90%, 90%+. Size: 220 x 28.
+VAR _w     = 220
+VAR _scale = MAX ( [Value], [Target] ) * 1.15
+VAR _b1    = DIVIDE ( [Target] * 0.6, _scale ) * _w
+VAR _b2    = DIVIDE ( [Target] * 0.9, _scale ) * _w
+VAR _bar   = DIVIDE ( MAX ( [Value], 0 ), _scale ) * _w
+VAR _tick  = DIVIDE ( [Target], _scale ) * _w - 1.5
+RETURN
+    IF (
+        ISBLANK ( _scale ) || _scale = 0, BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='28' viewBox='0 0 220 28'>" &
+        "<rect x='0' y='2' width='" & FORMAT ( _b1, "0.0", "en-US" ) & "' height='24' rx='4' fill='%23B3BECC'/>" &
+        "<rect x='" & FORMAT ( _b1, "0.0", "en-US" ) & "' y='2' width='" & FORMAT ( _b2 - _b1, "0.0", "en-US" ) & "' height='24' fill='%23CDD5DF'/>" &
+        "<rect x='" & FORMAT ( _b2, "0.0", "en-US" ) & "' y='2' width='" & FORMAT ( _w - _b2, "0.0", "en-US" ) & "' height='24' rx='4' fill='%23E3E8EE'/>" &
+        "<rect x='0' y='10' width='" & FORMAT ( _bar, "0.0", "en-US" ) & "' height='8' rx='3' fill='%231B2430'/>" &
+        "<rect x='" & FORMAT ( _tick, "0.0", "en-US" ) & "' y='4' width='3' height='20' fill='%232563EB'/>" &
+        "</svg>"
+    )

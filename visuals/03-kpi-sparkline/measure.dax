@@ -1,0 +1,50 @@
+SVG KPI Sparkline =
+// Needs [Value], [Previous] and a date table 'Date' with a month-start column 'Date'[MonthStart].
+// Shows: label, big value, change vs previous, last 12 months trend. Size: 230 x 60.
+VAR _end    = MAX ( 'Date'[MonthStart] )
+VAR _pts =
+    TOPN (
+        12,
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( 'Date'[MonthStart] ), "@v", [Value] ),
+            REMOVEFILTERS ( 'Date' ),
+            'Date'[MonthStart] <= _end
+        ),
+        'Date'[MonthStart], DESC
+    )
+VAR _n      = COUNTROWS ( _pts )
+VAR _start  = MINX ( _pts, 'Date'[MonthStart] )
+VAR _min    = MINX ( _pts, [@v] )
+VAR _max    = MAXX ( _pts, [@v] )
+VAR _range  = IF ( _max = _min, 1, _max - _min )
+VAR _path =
+    CONCATENATEX (
+        _pts,
+        FORMAT ( 136 + DIVIDE ( DATEDIFF ( _start, 'Date'[MonthStart], MONTH ), MAX ( _n - 1, 1 ) ) * 86, "0.0", "en-US" )
+            & "," &
+        FORMAT ( 46 - DIVIDE ( [@v] - _min, _range ) * 30, "0.0", "en-US" ),
+        " ",
+        'Date'[MonthStart], ASC
+    )
+VAR _lastV  = MAXX ( FILTER ( _pts, 'Date'[MonthStart] = _end ), [@v] )
+VAR _lastY  = 46 - DIVIDE ( _lastV - _min, _range ) * 30
+VAR _delta  = DIVIDE ( [Value] - [Previous], ABS ( [Previous] ) )
+VAR _up     = _delta >= 0
+VAR _arrow  = IF ( _up, "M6 56 L12 47 L18 56 Z", "M6 47 L12 56 L18 47 Z" )
+VAR _acolor = IF ( _up, "%2316895A", "%23C8372D" )
+VAR _title  = "Revenue"                                          // edit: label
+VAR _val    = FORMAT ( DIVIDE ( [Value], 1000000 ), "0.00", "en-US" ) & " M"   // edit: number format
+VAR _dtxt   = FORMAT ( _delta, "+0.0%;-0.0%", "en-US" ) & " vs prev."
+RETURN
+    IF (
+        _n = 0, BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='230' height='60' viewBox='0 0 230 60'>" &
+        "<text x='4' y='13' font-family='Segoe UI,Arial,sans-serif' font-size='11' fill='%235B6675'>" & _title & "</text>" &
+        "<text x='4' y='40' font-family='Segoe UI,Arial,sans-serif' font-size='26' font-weight='700' fill='%231B2430'>" & _val & "</text>" &
+        "<path d='" & _arrow & "' fill='" & _acolor & "'/>" &
+        "<text x='24' y='56' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='%231B2430'>" & _dtxt & "</text>" &
+        "<polyline points='" & _path & "' fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>" &
+        "<circle cx='222' cy='" & FORMAT ( _lastY, "0.0", "en-US" ) & "' r='4' fill='%232563EB' stroke='white' stroke-width='2'/>" &
+        "</svg>"
+    )

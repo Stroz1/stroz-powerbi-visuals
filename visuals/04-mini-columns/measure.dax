@@ -1,0 +1,37 @@
+SVG Mini Columns =
+// Needs [Value] and 'Date'[MonthStart]. Bars always start at ZERO (no truncated axes).
+// Last month highlighted in blue. Size: 220 x 40.
+VAR _end   = MAX ( 'Date'[MonthStart] )
+VAR _pts =
+    TOPN (
+        12,
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( 'Date'[MonthStart] ), "@v", [Value] ),
+            REMOVEFILTERS ( 'Date' ),
+            'Date'[MonthStart] <= _end
+        ),
+        'Date'[MonthStart], DESC
+    )
+VAR _n     = COUNTROWS ( _pts )
+VAR _start = MINX ( _pts, 'Date'[MonthStart] )
+VAR _max   = MAXX ( _pts, [@v] )
+VAR _bars =
+    CONCATENATEX (
+        _pts,
+        VAR _h = MAX ( DIVIDE ( [@v], _max ) * 34, 1 )
+        VAR _i = DATEDIFF ( _start, 'Date'[MonthStart], MONTH )
+        RETURN
+            "<rect x='" & FORMAT ( 2 + _i * 18, "0", "en-US" ) & "' y='" & FORMAT ( 38 - _h, "0.0", "en-US" ) &
+            "' width='13' height='" & FORMAT ( _h, "0.0", "en-US" ) & "' rx='2' fill='" &
+            IF ( 'Date'[MonthStart] = _end, "%232563EB", "%23B3BECC" ) & "'/>",
+        "",
+        'Date'[MonthStart], ASC
+    )
+RETURN
+    IF (
+        _n = 0 || _max <= 0, BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='40' viewBox='0 0 220 40'>" &
+        _bars &
+        "</svg>"
+    )
