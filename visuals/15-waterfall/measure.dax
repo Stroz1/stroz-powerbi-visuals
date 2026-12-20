@@ -1,0 +1,28 @@
+SVG Waterfall =
+// Needs [Value], [Previous] and a dimension 'Dim'[Name] (products, regions...) to split rises and falls.
+// Four bars: previous, rises, falls, current. Bars always start from zero. Size: 220 x 80.
+VAR _items = ADDCOLUMNS ( VALUES ( 'Dim'[Name] ), "@d", [Value] - [Previous] )
+VAR _prev  = [Previous]
+VAR _inc   = SUMX ( _items, MAX ( [@d], 0 ) )
+VAR _dec   = -SUMX ( _items, MIN ( [@d], 0 ) )
+VAR _cur   = _prev + _inc - _dec
+VAR _top   = MAX ( _prev, _prev + _inc, _cur )
+VAR _sc    = DIVIDE ( 46, _top )
+VAR _base  = 62
+VAR _lbl   = "font-family='Segoe UI,Arial,sans-serif' text-anchor='middle'"
+// one bar: x, from, to, colour, label above, caption below
+VAR _b1 = "<rect x='6' y='" & FORMAT ( _base - _prev * _sc, "0.0", "en-US" ) & "' width='34' height='" & FORMAT ( MAX ( _prev * _sc, 1 ), "0.0", "en-US" ) & "' rx='3' fill='%23B3BECC'/>" &
+          "<text x='23' y='" & FORMAT ( _base - _prev * _sc - 4, "0.0", "en-US" ) & "' " & _lbl & " font-size='11' font-weight='600' fill='%231B2430'>" & FORMAT ( _prev, "#,0", "en-US" ) & "</text><text x='23' y='76' " & _lbl & " font-size='10.5' fill='%235B6675'>Prev.</text>"
+VAR _b2 = "<rect x='64' y='" & FORMAT ( _base - ( _prev + _inc ) * _sc, "0.0", "en-US" ) & "' width='34' height='" & FORMAT ( MAX ( _inc * _sc, 1 ), "0.0", "en-US" ) & "' rx='3' fill='%2316895A'/>" &
+          "<text x='81' y='" & FORMAT ( _base - ( _prev + _inc ) * _sc - 4, "0.0", "en-US" ) & "' " & _lbl & " font-size='11' font-weight='600' fill='%231B2430'>+" & FORMAT ( _inc, "#,0", "en-US" ) & "</text><text x='81' y='76' " & _lbl & " font-size='10.5' fill='%235B6675'>Up</text>"
+VAR _b3 = "<rect x='122' y='" & FORMAT ( _base - ( _prev + _inc ) * _sc, "0.0", "en-US" ) & "' width='34' height='" & FORMAT ( MAX ( _dec * _sc, 1 ), "0.0", "en-US" ) & "' rx='3' fill='%23C8372D'/>" &
+          "<text x='139' y='" & FORMAT ( _base - ( _prev + _inc ) * _sc - 4, "0.0", "en-US" ) & "' " & _lbl & " font-size='11' font-weight='600' fill='%231B2430'>-" & FORMAT ( _dec, "#,0", "en-US" ) & "</text><text x='139' y='76' " & _lbl & " font-size='10.5' fill='%235B6675'>Down</text>"
+VAR _b4 = "<rect x='180' y='" & FORMAT ( _base - _cur * _sc, "0.0", "en-US" ) & "' width='34' height='" & FORMAT ( MAX ( _cur * _sc, 1 ), "0.0", "en-US" ) & "' rx='3' fill='%232563EB'/>" &
+          "<text x='197' y='" & FORMAT ( _base - _cur * _sc - 4, "0.0", "en-US" ) & "' " & _lbl & " font-size='11' font-weight='600' fill='%231B2430'>" & FORMAT ( _cur, "#,0", "en-US" ) & "</text><text x='197' y='76' " & _lbl & " font-size='10.5' fill='%235B6675'>Now</text>"
+RETURN
+    IF (
+        _top > 0,
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='80' viewBox='0 0 220 80'>" &
+        "<line x1='0' y1='62' x2='220' y2='62' stroke='%23B3BECC'/>" & _b1 & _b2 & _b3 & _b4 & "</svg>"
+    )

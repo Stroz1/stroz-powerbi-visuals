@@ -1,0 +1,16 @@
+SVG Lollipop =
+// Needs [Value]. Ranking in a table: one thin stem + dot + value per row, same scale for every row.
+// Replace 'Dim'[Name] with the field in the rows of your table. Sort the table by [Value]. Size: 220 x 24.
+VAR _max = MAXX ( ALLSELECTED ( 'Dim'[Name] ), [Value] )
+VAR _x   = 8 + DIVIDE ( MAX ( [Value], 0 ), _max ) * 150
+VAR _lbl = FORMAT ( DIVIDE ( [Value], 1000 ), "#,0", "en-US" ) & " k"     // edit: unit
+RETURN
+    IF (
+        ISBLANK ( [Value] ) || _max <= 0, BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='24' viewBox='0 0 220 24'>" &
+        "<line x1='8' y1='12' x2='" & FORMAT ( _x, "0.0", "en-US" ) & "' y2='12' stroke='%23B3BECC' stroke-width='2'/>" &
+        "<circle cx='" & FORMAT ( _x, "0.0", "en-US" ) & "' cy='12' r='5.5' fill='%232563EB'/>" &
+        "<text x='" & FORMAT ( _x + 11, "0.0", "en-US" ) & "' y='16' font-family='Segoe UI,Arial,sans-serif' font-size='11.5' font-weight='600' fill='%231B2430'>" & _lbl & "</text>" &
+        "</svg>"
+    )

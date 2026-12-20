@@ -1,0 +1,28 @@
+SVG Stacked Bar =
+// Needs [Value] and a table 'Seg' with the segments, e.g. 'Seg'[Name] = channel.
+// Put another field (e.g. region) in the table rows. Segments are sorted by size,
+// the first two get the strong colours, the rest are grey. Size: 220 x 30.
+VAR _parts  = ADDCOLUMNS ( VALUES ( 'Seg'[Name] ), "@v", [Value] )
+VAR _pos    = FILTER ( _parts, [@v] > 0 )
+VAR _tot    = SUMX ( _pos, [@v] )
+VAR _ranked = ADDCOLUMNS ( _pos, "@i", RANKX ( _pos, [@v], , DESC, DENSE ) )
+VAR _w      = 220
+VAR _rects =
+    CONCATENATEX (
+        _ranked,
+        VAR _i   = [@i]
+        VAR _x   = DIVIDE ( SUMX ( FILTER ( _ranked, [@i] < _i ), [@v] ), _tot ) * _w
+        VAR _wd  = DIVIDE ( [@v], _tot ) * _w - 2
+        VAR _col = SWITCH ( _i, 1, "%232563EB", 2, "%231B2430", "%23B3BECC" )
+        VAR _txt = IF ( _i >= 3, "%231B2430", "white" )
+        RETURN
+            "<rect x='" & FORMAT ( _x, "0.0", "en-US" ) & "' y='2' width='" & FORMAT ( MAX ( _wd, 1 ), "0.0", "en-US" ) & "' height='26' rx='4' fill='" & _col & "'/>" &
+            IF ( _wd >= 28,
+                "<text x='" & FORMAT ( _x + _wd / 2, "0.0", "en-US" ) & "' y='20' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='" & _txt & "'>" &
+                FORMAT ( DIVIDE ( [@v], _tot ), "0%", "en-US" ) & "</text>"
+            ),
+        "",
+        [@i], ASC
+    )
+RETURN
+    IF ( _tot > 0, "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='30' viewBox='0 0 220 30'>" & _rects & "</svg>" )

@@ -1,0 +1,33 @@
+SVG Heat Strip =
+// Needs [Value] and 'Date'[MonthStart]. 12 months, 5 intensity levels of one blue; last month outlined.
+// Month initials are in English (J F M ...). Size: 220 x 44.
+VAR _end = MAX ( 'Date'[MonthStart] )
+VAR _pts =
+    TOPN (
+        12,
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( 'Date'[MonthStart] ), "@v", [Value] ),
+            REMOVEFILTERS ( 'Date' ),
+            'Date'[MonthStart] <= _end
+        ),
+        'Date'[MonthStart], DESC
+    )
+VAR _start = MINX ( _pts, 'Date'[MonthStart] )
+VAR _min   = MINX ( _pts, [@v] )
+VAR _max   = MAXX ( _pts, [@v] )
+VAR _range = IF ( _max = _min, 1, _max - _min )
+VAR _cells =
+    CONCATENATEX (
+        _pts,
+        VAR _lv = 1 + MIN ( 4, INT ( DIVIDE ( [@v] - _min, _range ) * 5 ) )
+        VAR _x  = 4 + DATEDIFF ( _start, 'Date'[MonthStart], MONTH ) * 18
+        VAR _c  = SWITCH ( _lv, 1, "%23DCE8FD", 2, "%23B3CCF9", 3, "%237FA8F3", 4, "%234D82EC", "%232563EB" )
+        RETURN
+            "<rect x='" & _x & "' y='2' width='15' height='20' rx='3' fill='" & _c & "'/>" &
+            "<text x='" & FORMAT ( _x + 7.5, "0.0", "en-US" ) & "' y='38' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='10.5' fill='%235B6675'>" & FORMAT ( 'Date'[MonthStart], "mmmmm", "en-US" ) & "</text>" &
+            IF ( 'Date'[MonthStart] = _end, "<rect x='" & ( _x - 1 ) & "' y='1' width='17' height='22' rx='4' fill='none' stroke='%231B2430' stroke-width='1.5'/>" ),
+        "",
+        'Date'[MonthStart], ASC
+    )
+RETURN
+    IF ( COUNTROWS ( _pts ) > 0, "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='44' viewBox='0 0 220 44'>" & _cells & "</svg>" )

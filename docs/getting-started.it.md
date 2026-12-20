@@ -41,6 +41,14 @@ Previous = CALCULATE ( [Value], DATEADD ( 'Date'[Date], -12, MONTH ) )
 3. `Formato > Elementi cella`: imposta *Altezza immagine* perché la grafica sia visibile per intero (la dimensione è scritta in cima a ogni file `.dax`).
 4. Tieni il numero accanto alla grafica: l'immagine serve a leggere in fretta, il numero alla precisione e ai lettori di schermo.
 
+## Campi aggiuntivi richiesti da alcune grafiche
+| Grafica | Serve in più |
+|---|---|
+| 3, 4, 11, 12 | tabella delle date con colonna `MonthStart` |
+| 8, 13, 15 | una dimensione da confrontare tra le righe, sostituisci `'Dim'[Name]` |
+| 9 | una tabella `'Seg'` con i segmenti, `'Seg'[Name]` |
+| 14 | altre due misure: `[Low]` e `[High]` |
+
 ## Consigli
 - **Separatore decimale.** Ogni numero passa da `FORMAT ( ..., "0.0", "en-US" )`. Non togliere `"en-US"`: con la virgola decimale l'SVG si rompe.
 - **Colori.** In un data URI `#` si scrive `%23`. Cambia i valori esadecimali, tieni `%23`.

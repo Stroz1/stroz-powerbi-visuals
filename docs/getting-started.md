@@ -41,6 +41,14 @@ Previous = CALCULATE ( [Value], DATEADD ( 'Date'[Date], -12, MONTH ) )
 3. `Format > Cell elements`: set *Image height* so the whole graphic is visible (the size is written at the top of each `.dax` file).
 4. Keep the plain number in a column next to the graphic. The picture is for quick reading, the number is for accuracy and for screen readers.
 
+## Extra fields some visuals need
+| Visual | Extra needed |
+|---|---|
+| 3, 4, 11, 12 | date table with a `MonthStart` column |
+| 8, 13, 15 | a dimension to compare across rows, replace `'Dim'[Name]` |
+| 9 | a table `'Seg'` with the segments, `'Seg'[Name]` |
+| 14 | two more measures: `[Low]` and `[High]` |
+
 ## Tips
 - **Decimal point.** All numbers go through `FORMAT ( ..., "0.0", "en-US" )`. Do not remove the `"en-US"`: with a comma as decimal separator the SVG breaks.
 - **Colours.** In a data URI `#` must be written `%23`. Change the hex values in the measure, keep the `%23`.

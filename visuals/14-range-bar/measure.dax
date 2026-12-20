@@ -1,0 +1,22 @@
+SVG Range Bar =
+// Needs [Value], [Low] and [High] (the band: budget, tolerance, normal range). Size: 220 x 50.
+// The scale is per row, so read it as "inside / outside the band", not as a comparison between rows.
+VAR _a = MIN ( [Value], [Low] ) * 0.9
+VAR _z = MAX ( [Value], [High] ) * 1.1
+VAR _s = IF ( _z = _a, 1, _z - _a )
+VAR _xl = 10 + DIVIDE ( [Low] - _a, _s ) * 200
+VAR _xh = 10 + DIVIDE ( [High] - _a, _s ) * 200
+VAR _xv = 10 + DIVIDE ( [Value] - _a, _s ) * 200
+VAR _lbl = "font-family='Segoe UI,Arial,sans-serif' font-size='10.5' text-anchor='middle'"
+RETURN
+    IF (
+        ISBLANK ( [Value] ) || ISBLANK ( [Low] ) || ISBLANK ( [High] ), BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='50' viewBox='0 0 220 50'>" &
+        "<rect x='" & FORMAT ( _xl, "0.0", "en-US" ) & "' y='14' width='" & FORMAT ( _xh - _xl, "0.0", "en-US" ) & "' height='14' rx='7' fill='%23CFE0FB'/>" &
+        "<circle cx='" & FORMAT ( _xv, "0.0", "en-US" ) & "' cy='21' r='7' fill='%232563EB' stroke='white' stroke-width='2'/>" &
+        "<text x='" & FORMAT ( _xv, "0.0", "en-US" ) & "' y='9' " & _lbl & " font-weight='600' fill='%231B2430'>" & FORMAT ( [Value], "#,0", "en-US" ) & "</text>" &
+        "<text x='" & FORMAT ( _xl, "0.0", "en-US" ) & "' y='44' " & _lbl & " fill='%235B6675'>min " & FORMAT ( [Low], "#,0", "en-US" ) & "</text>" &
+        "<text x='" & FORMAT ( _xh, "0.0", "en-US" ) & "' y='44' " & _lbl & " fill='%235B6675'>max " & FORMAT ( [High], "#,0", "en-US" ) & "</text>" &
+        "</svg>"
+    )

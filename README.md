@@ -1,6 +1,6 @@
 # Power BI SVG KPI visuals
 
-Copy-and-paste DAX measures that draw small SVG graphics (progress bars, bullet charts, sparklines, status icons, gauges…) inside Power BI tables and matrices. No custom visuals, no add-ins, no external services.
+Copy-and-paste DAX measures that draw small SVG graphics (progress bars, bullet charts, sparklines, status icons, gauges, waterfalls…) inside Power BI tables and matrices. 15 graphics. No custom visuals, no add-ins, no external services.
 
 Italiano: [README.it.md](README.it.md) · Guide: [Getting started](docs/getting-started.md) · [Guida rapida](docs/getting-started.it.md) · [Design principles](docs/design-principles.md)
 
@@ -18,6 +18,13 @@ Italiano: [README.it.md](README.it.md) · Guide: [Getting started](docs/getting-
 | 6 | [Variance badge](visuals/06-variance-badge) | % and absolute change vs previous period | ![](visuals/06-variance-badge/preview.svg) |
 | 7 | [Gauge](visuals/07-gauge) | One number against one goal | ![](visuals/07-gauge/preview.svg) |
 | 8 | [Dumbbell](visuals/08-dumbbell) | Previous vs current across rows | ![](visuals/08-dumbbell/preview.svg) |
+| 9 | [Stacked bar](visuals/09-stacked-bar) | Composition of a total in one row | ![](visuals/09-stacked-bar/preview.svg) |
+| 10 | [Ring](visuals/10-ring) | Compact progress, number in the centre | ![](visuals/10-ring/preview.svg) |
+| 11 | [Win / loss](visuals/11-win-loss) | Better or worse than before, per month | ![](visuals/11-win-loss/preview.svg) |
+| 12 | [Heat strip](visuals/12-heat-strip) | 12 months as 5 levels of intensity | ![](visuals/12-heat-strip/preview.svg) |
+| 13 | [Lollipop](visuals/13-lollipop) | Ranking (top-N) in a table | ![](visuals/13-lollipop/preview.svg) |
+| 14 | [Range bar](visuals/14-range-bar) | Value inside or outside a min-max band | ![](visuals/14-range-bar/preview.svg) |
+| 15 | [Waterfall](visuals/15-waterfall) | From previous to current: rises and falls | ![](visuals/15-waterfall/preview.svg) |
 
 ## How it works in 30 seconds
 1. Define three base measures: `[Value]`, `[Target]`, `[Previous]`.

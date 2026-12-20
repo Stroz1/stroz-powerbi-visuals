@@ -1,0 +1,35 @@
+SVG Win Loss =
+// Needs [Value], [Previous] and 'Date'[MonthStart]. For each of the last 12 months: above the line
+// = better than [Previous], below = worse. Direction is read from position, not only from colour.
+// Size: 220 x 52.
+VAR _end = MAX ( 'Date'[MonthStart] )
+VAR _pts =
+    TOPN (
+        12,
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( 'Date'[MonthStart] ), "@d", [Value] - [Previous] ),
+            REMOVEFILTERS ( 'Date' ),
+            'Date'[MonthStart] <= _end
+        ),
+        'Date'[MonthStart], DESC
+    )
+VAR _start = MINX ( _pts, 'Date'[MonthStart] )
+VAR _m     = MAXX ( _pts, ABS ( [@d] ) )
+VAR _bars =
+    CONCATENATEX (
+        _pts,
+        VAR _h = DIVIDE ( ABS ( [@d] ), _m ) * 22
+        VAR _i = DATEDIFF ( _start, 'Date'[MonthStart], MONTH )
+        RETURN
+            "<rect x='" & FORMAT ( 4 + _i * 18, "0", "en-US" ) & "' y='" & FORMAT ( IF ( [@d] >= 0, 26 - _h, 26 ), "0.0", "en-US" ) &
+            "' width='13' height='" & FORMAT ( MAX ( _h, 1 ), "0.0", "en-US" ) & "' rx='2' fill='" & IF ( [@d] >= 0, "%2316895A", "%23C8372D" ) & "'/>",
+        "",
+        'Date'[MonthStart], ASC
+    )
+RETURN
+    IF (
+        _m > 0,
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'>" &
+        "<line x1='0' y1='26' x2='220' y2='26' stroke='%23B3BECC' stroke-width='1'/>" & _bars & "</svg>"
+    )
