@@ -48,6 +48,8 @@ Previous = CALCULATE ( [Value], DATEADD ( 'Date'[Date], -12, MONTH ) )
 | 8, 13, 15 | una dimensione da confrontare tra le righe, sostituisci `'Dim'[Name]` |
 | 9 | una tabella `'Seg'` con i segmenti, `'Seg'[Name]` |
 | 14 | altre due misure: `[Low]` e `[High]` |
+| 18 | una tabella `'Bin'` e la misura di appoggio `[Items In Bin]` (scritte in cima al file `.dax`) |
+| 19 | una dimensione, sostituisci `'Dim'[Name]` |
 
 ## Consigli
 - **Separatore decimale.** Ogni numero passa da `FORMAT ( ..., "0.0", "en-US" )`. Non togliere `"en-US"`: con la virgola decimale l'SVG si rompe.

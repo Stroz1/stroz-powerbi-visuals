@@ -1,6 +1,6 @@
 # Power BI SVG KPI visuals
 
-Copy-and-paste DAX measures that draw small SVG graphics (progress bars, bullet charts, sparklines, status icons, gauges, waterfalls…) inside Power BI tables and matrices. 15 graphics. No custom visuals, no add-ins, no external services.
+Copy-and-paste DAX measures that draw small SVG graphics (progress bars, bullet charts, sparklines, status icons, gauges, waterfalls…) inside Power BI tables and matrices. 20 graphics. No custom visuals, no add-ins, no external services.
 
 Italiano: [README.it.md](README.it.md) · Guide: [Getting started](docs/getting-started.md) · [Guida rapida](docs/getting-started.it.md) · [Design principles](docs/design-principles.md)
 
@@ -25,6 +25,11 @@ Italiano: [README.it.md](README.it.md) · Guide: [Getting started](docs/getting-
 | 13 | [Lollipop](visuals/13-lollipop) | Ranking (top-N) in a table | ![](visuals/13-lollipop/preview.svg) |
 | 14 | [Range bar](visuals/14-range-bar) | Value inside or outside a min-max band | ![](visuals/14-range-bar/preview.svg) |
 | 15 | [Waterfall](visuals/15-waterfall) | From previous to current: rises and falls | ![](visuals/15-waterfall/preview.svg) |
+| 16 | [Waffle](visuals/16-waffle) | 100 dots, as many lit as the percentage | ![](visuals/16-waffle/preview.svg) |
+| 17 | [Pictogram](visuals/17-pictogram) | "x out of 10" with person icons | ![](visuals/17-pictogram/preview.svg) |
+| 18 | [Histogram](visuals/18-histogram) | Where this row sits in the distribution (its bin highlighted) | ![](visuals/18-histogram/preview.svg) |
+| 19 | [Box plot](visuals/19-box-plot) | Quartiles of all rows + a dot for this row | ![](visuals/19-box-plot/preview.svg) |
+| 20 | [Segments](visuals/20-segments) | A bar cut in 10 steps (levels, stages) | ![](visuals/20-segments/preview.svg) |
 
 ## How it works in 30 seconds
 1. Define three base measures: `[Value]`, `[Target]`, `[Previous]`.

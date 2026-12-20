@@ -1,0 +1,30 @@
+SVG Box Plot =
+// Needs [Value] and 'Dim'[Name]. Draws the distribution of all visible rows (min, quartiles, median, max)
+// and a blue dot for THIS row. Size: 220 x 50.
+VAR _min = MINX ( ALLSELECTED ( 'Dim'[Name] ), [Value] )
+VAR _max = MAXX ( ALLSELECTED ( 'Dim'[Name] ), [Value] )
+VAR _q1  = PERCENTILEX.INC ( ALLSELECTED ( 'Dim'[Name] ), [Value], 0.25 )
+VAR _md  = PERCENTILEX.INC ( ALLSELECTED ( 'Dim'[Name] ), [Value], 0.5 )
+VAR _q3  = PERCENTILEX.INC ( ALLSELECTED ( 'Dim'[Name] ), [Value], 0.75 )
+VAR _s   = IF ( _max = _min, 1, _max - _min )
+VAR _x0  = 10 + DIVIDE ( _min - _min, _s ) * 200
+VAR _x1  = 10 + DIVIDE ( _q1 - _min, _s ) * 200
+VAR _xm  = 10 + DIVIDE ( _md - _min, _s ) * 200
+VAR _x3  = 10 + DIVIDE ( _q3 - _min, _s ) * 200
+VAR _x4  = 210
+VAR _xv  = 10 + DIVIDE ( [Value] - _min, _s ) * 200
+VAR _t   = "font-family='Segoe UI,Arial,sans-serif' font-size='10.5' text-anchor='middle' fill='%235B6675'"
+RETURN
+    IF (
+        ISBLANK ( [Value] ), BLANK (),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='50' viewBox='0 0 220 50'>" &
+        "<line x1='" & FORMAT ( _x0, "0.0", "en-US" ) & "' y1='18' x2='" & _x4 & "' y2='18' stroke='%238D99AB' stroke-width='2'/>" &
+        "<rect x='" & FORMAT ( _x1, "0.0", "en-US" ) & "' y='8' width='" & FORMAT ( _x3 - _x1, "0.0", "en-US" ) & "' height='20' rx='4' fill='%23CFE0FB'/>" &
+        "<line x1='" & FORMAT ( _xm, "0.0", "en-US" ) & "' y1='8' x2='" & FORMAT ( _xm, "0.0", "en-US" ) & "' y2='28' stroke='%231B2430' stroke-width='2'/>" &
+        "<circle cx='" & FORMAT ( _xv, "0.0", "en-US" ) & "' cy='18' r='7' fill='%232563EB' stroke='white' stroke-width='2'/>" &
+        "<text x='" & FORMAT ( _x0, "0.0", "en-US" ) & "' y='44' " & _t & ">min</text>" &
+        "<text x='" & FORMAT ( _xm, "0.0", "en-US" ) & "' y='44' " & _t & ">median</text>" &
+        "<text x='" & _x4 & "' y='44' " & _t & ">max</text>" &
+        "</svg>"
+    )

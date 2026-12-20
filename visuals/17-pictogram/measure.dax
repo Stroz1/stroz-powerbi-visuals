@@ -1,0 +1,19 @@
+SVG Pictogram =
+// Needs [Value] and [Target]. "3 out of 10": 10 person icons, as many filled as the rounded tenth. Size: 220 x 34.
+VAR _p = DIVIDE ( [Value], [Target] )
+VAR _n = MIN ( MAX ( ROUND ( _p * 10, 0 ), 0 ), 10 )
+VAR _icons =
+    CONCATENATEX (
+        GENERATESERIES ( 0, 9 ),
+        VAR _i = [Value]
+        VAR _x = FORMAT ( 2 + _i * 21.5, "0.0", "en-US" )
+        VAR _xh = FORMAT ( 2 + _i * 21.5 + 9, "0.0", "en-US" )
+        VAR _col = IF ( _i < _n, "%232563EB", "%23CBD3DE" )
+        RETURN
+            "<circle cx='" & _xh & "' cy='8' r='5' fill='" & _col & "'/>" &
+            "<path d='M" & FORMAT ( 2 + _i * 21.5 + 2, "0.0", "en-US" ) & " 30 V21 a7 7 0 0 1 14 0 V30 Z' fill='" & _col & "'/>",
+        "",
+        [Value], ASC
+    )
+RETURN
+    IF ( ISBLANK ( _p ), BLANK (), "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='34' viewBox='0 0 220 34'>" & _icons & "</svg>" )

@@ -1,0 +1,13 @@
+SVG Segments =
+// Needs [Value] and [Target]. A bar cut into 10 steps (levels, stages, maturity). Size: 220 x 18.
+VAR _p = DIVIDE ( [Value], [Target] )
+VAR _n = MIN ( MAX ( ROUND ( _p * 10, 0 ), 0 ), 10 )
+VAR _seg =
+    CONCATENATEX (
+        GENERATESERIES ( 0, 9 ),
+        "<rect x='" & ( [Value] * 22 ) & "' y='2' width='20' height='14' rx='4' fill='" & IF ( [Value] < _n, "%232563EB", "%23E3E8EE" ) & "'/>",
+        "",
+        [Value], ASC
+    )
+RETURN
+    IF ( ISBLANK ( _p ), BLANK (), "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='18' viewBox='0 0 220 18'>" & _seg & "</svg>" )

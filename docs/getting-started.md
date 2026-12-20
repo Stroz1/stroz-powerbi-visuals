@@ -48,6 +48,8 @@ Previous = CALCULATE ( [Value], DATEADD ( 'Date'[Date], -12, MONTH ) )
 | 8, 13, 15 | a dimension to compare across rows, replace `'Dim'[Name]` |
 | 9 | a table `'Seg'` with the segments, `'Seg'[Name]` |
 | 14 | two more measures: `[Low]` and `[High]` |
+| 18 | a bin table `'Bin'` and the helper measure `[Items In Bin]` (both written in the header of the `.dax` file) |
+| 19 | a dimension, replace `'Dim'[Name]` |
 
 ## Tips
 - **Decimal point.** All numbers go through `FORMAT ( ..., "0.0", "en-US" )`. Do not remove the `"en-US"`: with a comma as decimal separator the SVG breaks.

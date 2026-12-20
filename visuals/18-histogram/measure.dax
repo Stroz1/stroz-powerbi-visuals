@@ -1,0 +1,32 @@
+SVG Histogram =
+// Shows where THIS row sits inside the distribution of all rows: its bin is blue, the others grey.
+// Needs: [Value] (one number per row), 'Dim'[Name] (the rows), and a bin table (see docs/getting-started.md):
+//   Bin = ADDCOLUMNS ( GENERATESERIES ( 0, 9 ), "Lower", [Value] * 10, "Upper", ( [Value] + 1 ) * 10 )   // adapt to your range
+// and the helper measure:
+//   Items In Bin = COUNTROWS ( FILTER ( ALL ( 'Dim'[Name] ), [Value] >= MIN ( 'Bin'[Lower] ) && [Value] < MIN ( 'Bin'[Upper] ) ) )
+// Size: 220 x 60.
+VAR _cur = MAXX ( FILTER ( ALL ( 'Bin' ), 'Bin'[Lower] <= [Value] && [Value] < 'Bin'[Upper] ), 'Bin'[Value] )
+VAR _bins = ADDCOLUMNS ( ALL ( 'Bin'[Value] ), "@n", [Items In Bin] )
+VAR _max  = MAXX ( _bins, [@n] )
+VAR _nb   = COUNTROWS ( _bins )
+VAR _step = DIVIDE ( 212, _nb )
+VAR _bars =
+    CONCATENATEX (
+        _bins,
+        VAR _h = DIVIDE ( [@n], _max ) * 38
+        RETURN
+            "<rect x='" & FORMAT ( 4 + 'Bin'[Value] * _step, "0.0", "en-US" ) & "' y='" & FORMAT ( 42 - _h, "0.0", "en-US" ) &
+            "' width='" & FORMAT ( _step - 3, "0.0", "en-US" ) & "' height='" & FORMAT ( _h, "0.0", "en-US" ) & "' rx='2' fill='" & IF ( 'Bin'[Value] = _cur, "%232563EB", "%23B3BECC" ) & "'/>",
+        "",
+        'Bin'[Value], ASC
+    )
+VAR _xc = 4 + _cur * _step + ( _step - 3 ) / 2
+RETURN
+    IF (
+        _max > 0 && NOT ISBLANK ( _cur ),
+        "data:image/svg+xml;utf8," &
+        "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='60' viewBox='0 0 220 60'>" &
+        "<line x1='0' y1='42' x2='220' y2='42' stroke='%23B3BECC'/>" & _bars &
+        "<path d='M" & FORMAT ( _xc - 5, "0.0", "en-US" ) & " 56 L" & FORMAT ( _xc + 5, "0.0", "en-US" ) & " 56 L" & FORMAT ( _xc, "0.0", "en-US" ) & " 48 Z' fill='%231B2430'/>" &
+        "</svg>"
+    )

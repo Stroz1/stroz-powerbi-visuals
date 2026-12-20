@@ -8,7 +8,7 @@ English: [README.md](README.md) · Guide: [Guida rapida](docs/getting-started.it
 
 ## La libreria
 
-Vedi la tabella con le anteprime in [README.md](README.md#the-library): le 15 grafiche sono le stesse: barra di avanzamento, bullet, KPI + sparkline, mini colonne, stato, badge di variazione, gauge, dumbbell, barra impilata, anello, vittoria/perdita, striscia heatmap, lollipop, barra intervallo, waterfall.
+Vedi la tabella con le anteprime in [README.md](README.md#the-library): le 20 grafiche sono le stesse: barra di avanzamento, bullet, KPI + sparkline, mini colonne, stato, badge di variazione, gauge, dumbbell, barra impilata, anello, vittoria/perdita, striscia heatmap, lollipop, barra intervallo, waterfall, waffle, pittogramma, istogramma, box plot, barra a tacche.
 
 ## In 30 secondi
 1. Definisci tre misure di base: `[Value]`, `[Target]`, `[Previous]`.
